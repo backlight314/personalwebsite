@@ -99,7 +99,7 @@
 <div class="tape" aria-hidden="true"><div class="tape-inner" id="tape"></div></div>
 
 <nav class="fkeys" aria-label="Links">
-  <a href="../resume.pdf?v=2"><kbd>F1</kbd>RESUME</a>
+  <a href="../resume.pdf?v=3"><kbd>F1</kbd>RESUME</a>
   <a href="https://github.com/backlight314"><kbd>F2</kbd>GITHUB</a>
   <a href="https://www.linkedin.com/in/alina-du31415"><kbd>F3</kbd>LINKEDIN</a>
   <a href="mailto:alinadu0703@gmail.com"><kbd>F4</kbd>EMAIL</a>
@@ -234,7 +234,7 @@
     const v = inp.value.trim().toUpperCase().replace(/\s*(<?GO>?|EQUITY)$/, "");
     inp.value = "";
     const i = projects.findIndex(p => p.t === v);
-    const go = { RESUME: "../resume.pdf?v=2", GITHUB: "https://github.com/backlight314", GH: "https://github.com/backlight314", LINKEDIN: "https://www.linkedin.com/in/alina-du31415", EMAIL: "mailto:alinadu0703@gmail.com" }[v];
+    const go = { RESUME: "../resume.pdf?v=3", GITHUB: "https://github.com/backlight314", GH: "https://github.com/backlight314", LINKEDIN: "https://www.linkedin.com/in/alina-du31415", EMAIL: "mailto:alinadu0703@gmail.com" }[v];
     if (i >= 0) { show(i); document.getElementById("positions").scrollIntoView({ behavior: "smooth" }); msg.textContent = ""; }
     else if (go) location.href = go;
     else msg.textContent = v ? `UNKNOWN SECURITY: ${v}` : "";
