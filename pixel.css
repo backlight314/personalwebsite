@@ -164,3 +164,22 @@ h2 { font: 30px/1.1 var(--pixel); margin: 0 0 20px; color: var(--accent); }
 .dock a[aria-current="page"] { color: var(--accent); }
 @media (max-width: 860px) { .soon { padding: 64px 20px 40px; } }
 @media (prefers-reduced-motion: reduce) { .soon-msg .dots::after { animation: none; content: "..."; } }
+
+/* ---------- pixel cat ---------- */
+.cat { position: absolute; right: 24px; bottom: 20px; z-index: 3; width: 64px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cat:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.cat svg { overflow: visible; }
+.cat-tail { transform-box: fill-box; transform-origin: 0% 100%; animation: cat-wag 2.4s ease-in-out infinite; }
+.cat:hover .cat-tail { animation-duration: .5s; }
+.cat-eyes { transition: transform .15s; }
+.cat.blink .cat-eyes, .cat.asleep .cat-eyes { transform: scaleY(.25) !important; transform-box: fill-box; transform-origin: center; }
+.cat.asleep .cat-tail { animation: none; }
+.cat.asleep .cat-body { animation: cat-breathe 3s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+.cat.hop { animation: cat-hop .35s steps(4); }
+.cat-say { position: absolute; right: 30px; bottom: 60px; font: 12px/1 var(--pixel); color: var(--paper); background: var(--ink); padding: 6px 8px; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; pointer-events: none; }
+.cat.talking .cat-say { opacity: 1; transform: none; }
+@keyframes cat-wag { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes cat-hop { 50% { transform: translateY(-10px); } }
+@keyframes cat-breathe { 50% { transform: scaleY(.96); } }
+@media (max-width: 860px) { .cat { right: 14px; bottom: 56px; width: 48px; height: 42px; } .cat-say { bottom: 46px; right: 20px; } }
+@media (prefers-reduced-motion: reduce) { .cat-tail, .cat.asleep .cat-body, .cat.hop { animation: none; } }
